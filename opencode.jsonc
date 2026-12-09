@@ -4,13 +4,13 @@
   "permissions": [
     {
       "action": "shell",
-      "resource": "bootdev run *",
-      "effect": "ask"
+      "resource": "bootdev run -s *",
+      "effect": "ask",
     },
     {
       "action": "external_directory",
       "resource": "*",
-      "effect": "ask"
-    }
-  ]
+      "effect": "ask",
+    },
+  ],
 }
