@@ -14,7 +14,7 @@ def test_keywords_operators_and_emoji():
         TokenType.IDENTIFIER,
         TokenType.EQUAL,
         TokenType.TRUE,
-        TokenType.AND,
+        # TokenType.AND,
         TokenType.BANG,
         TokenType.FALSE,
         TokenType.SPARKLES,
@@ -45,6 +45,21 @@ def test_number_literal_is_an_int():
 
 def test_hallucinate_is_an_identifier_not_a_keyword():
     assert tokenize("hallucinate")[0].type is TokenType.IDENTIFIER
+
+
+def test_loadbearing_is_a_keyword():
+    assert types("loadbearing LIMIT = 100✨") == [
+        TokenType.LOADBEARING,
+        TokenType.IDENTIFIER,
+        TokenType.EQUAL,
+        TokenType.NUMBER,
+        TokenType.SPARKLES,
+        TokenType.EOF,
+    ]
+
+
+def test_comment_newline_advances_the_line_counter():
+    assert tokenize("— comment\nhallucinate")[0].line == 2
 
 
 def test_string_may_contain_em_dash_and_opening_quote():

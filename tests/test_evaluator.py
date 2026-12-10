@@ -98,6 +98,16 @@ hallucinate(doubled)✨"""
     assert result.stderr == "SlopLang runtime error at line 8: undefined variable 'doubled'\n"
 
 
+def test_loadbearing_shadows_inner_slop_but_stays_immutable():
+    source = """loadbearing LIMIT = 100✨
+{
+    slop LIMIT = 1✨
+    LIMIT = LIMIT + 1✨
+}
+hallucinate(LIMIT)✨"""
+    assert run(source) == "100\n"
+
+
 def test_parameters_are_local_and_mutable():
     source = """slop n = 1✨
 clanker bump(n) {

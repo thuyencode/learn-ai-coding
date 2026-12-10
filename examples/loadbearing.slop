@@ -1,0 +1,8 @@
+loadbearing LIMIT = 100✨
+slop score = 10✨
+
+— allowed
+score = score + 1✨
+
+— not allowed
+LIMIT = 200✨
