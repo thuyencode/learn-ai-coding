@@ -14,7 +14,7 @@ def test_keywords_operators_and_emoji():
         TokenType.IDENTIFIER,
         TokenType.EQUAL,
         TokenType.TRUE,
-        # TokenType.AND,
+        TokenType.AND,
         TokenType.BANG,
         TokenType.FALSE,
         TokenType.SPARKLES,

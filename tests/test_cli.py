@@ -34,3 +34,37 @@ def test_missing_file_and_usage():
     missing = run_cli(str(ROOT / "nope.slop"))
     assert missing.returncode == 2
     assert "could not read" in missing.stderr
+    assert run_cli("--check").returncode == 2
+
+
+def test_check_flag_checks_syntax_without_executing(tmp_path: Path):
+    program = tmp_path / "runtime_error.slop"
+    program.write_text("hallucinate(“before”)✨\nhallucinate(missing)✨\n", encoding="utf-8")
+    completed = run_cli("--check", str(program))
+    assert completed.returncode == 0
+    assert completed.stdout == ""
+    assert completed.stderr == ""
+
+
+def test_check_flag_reports_syntax_errors(tmp_path: Path):
+    program = tmp_path / "syntax_error.slop"
+    program.write_text("slop x✨\n", encoding="utf-8")
+    completed = run_cli("--check", str(program))
+    assert completed.returncode == 1
+    assert completed.stdout == ""
+    assert completed.stderr == (
+        "SlopLang syntax error at line 1: "
+        "expected '=' after variable name, an initializer is required, found '✨'\n"
+    )
+
+
+def test_check_flag_reports_lexical_errors(tmp_path: Path):
+    program = tmp_path / "lexical_error.slop"
+    program.write_text('hallucinate("hi")✨\n', encoding="utf-8")
+    completed = run_cli(str(program), "--check")
+    assert completed.returncode == 1
+    assert completed.stdout == ""
+    assert completed.stderr == (
+        "SlopLang lexical error at line 1: "
+        "straight quotes are not supported, use “ and ” for strings\n"
+    )

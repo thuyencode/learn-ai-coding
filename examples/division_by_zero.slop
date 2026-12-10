@@ -1,0 +1,2 @@
+— Division by zero is a runtime error, not a Python traceback.
+hallucinate(1 / 0)✨
