@@ -2,6 +2,7 @@
 name: Review
 description: Reviews code changes for correctness, regressions, and missing tests
 mode: primary
+steps: 2
 permissions:
   - action: "*"
     resource: "*"
