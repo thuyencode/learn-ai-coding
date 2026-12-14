@@ -6,8 +6,8 @@
 
 Each precedence level is a single method that parses its operand and then loops on the operators it owns:
 
-- `expression` -> `logic_or` -> `logic_and` -> `comparison` -> `equality`
-- `term` -> `factor` -> `unary` -> `call` -> `primary`
+- `expression` -> `logic_or` -> `logic_and` -> `equality` -> `comparison`
+- `comparison` -> `term` -> `factor` -> `unary` -> `call` -> `primary`
 
 Do not split a level into a separate `*_tail` helper; keep the `while self.match(...)` loop inside the level's method so the grammar stays one method per rule.
 
@@ -28,4 +28,4 @@ Errors are raised through `expect(type, message)` / `error(token, message)`, whi
 - `EOF` is never consumed; `advance` stops on it and `at_end` checks it.
 - `clanker` inside a block, `ship` outside a function, and duplicate parameter names are rejected explicitly.
 
-Behavior is covered by `tests/test_parser.py` and `tests/test_precedence.py`.
+Behavior is covered by `tests/test_parser.py`, `tests/test_precedence.py`, and `tests/test_comparisons.py`.

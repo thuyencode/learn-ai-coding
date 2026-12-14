@@ -26,6 +26,12 @@ uv run ty check
 
 Run all four before finishing. The `validate` skill runs the first three only; it does not run `ty`.
 
+Run the comparison precedence regression tests with:
+
+```bash
+uv run pytest tests/test_comparisons.py
+```
+
 ## Regression tests
 
 Add or update a regression test whenever behavior changes:
@@ -41,4 +47,4 @@ Use real SlopLang Unicode (`“ ”`, `—`, `✨`, `✅`, `❌`) in tests, not 
 
 ## Language behavior
 
-See [docs/spec.md](docs/spec.md) for syntax, semantics, and diagnostics. Keep it in sync with behavior changes. Known divergence: the spec makes `==`/`!=` looser than comparison operators, while `parser.py` makes them bind tighter; no test covers this, so confirm intent before changing precedence.
+See [docs/spec.md](docs/spec.md) for syntax, semantics, and diagnostics. Keep it in sync with behavior changes. The spec and `parser.py` agree that `==`/`!=` bind looser than comparison operators; `tests/test_comparisons.py` covers this precedence.
