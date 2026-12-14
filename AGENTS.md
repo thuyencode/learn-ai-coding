@@ -1,46 +1,44 @@
 # AGENTS.md
 
-Sloperator is a tree-walking interpreter for SlopLang, written in Python 3.13 and managed with `uv`. `docs/spec.md` is the language reference; `tests/` is the executable source of truth, including exact error messages.
+Sloperator is a tree-walking interpreter for SlopLang, written in Python 3.13 and managed with `uv`.
 
-## Commands
+## Project layout
+
+| Path | Purpose |
+| --- | --- |
+| `sloperator.py` | CLI entrypoint: `uv run sloperator.py [--check] <file.slop>` |
+| `sloperator/` | Importable package: `lexer/`, `parser/`, `evaluator/`, and `runner.py` |
+| `tests/` | Pytest suite; the executable source of truth |
+| `examples/` | Every `.slop` here is executed by `tests/test_examples.py` |
+| `docs/spec.md` | Language specification |
+| `playground/` | Optional web editor; not needed for tests |
+
+`--check` lexes/parses without executing. Tests normally call `sloperator.runner.run_source`, which returns a `RunResult(stdout, stderr, exit_code)`, not a tuple.
+
+## Validation
 
 ```bash
-uv run pytest                              # full suite
-uv run pytest tests/test_parser.py -k name # single test
-uv run ruff format --check                 # formatting
-uv run ruff check                          # linting
-uv run ty check                            # type checking
+uv run pytest
+uv run ruff format --check
+uv run ruff check
+uv run ty check
 ```
 
-Run all four checks before finishing. The `validate` skill (`.agents/skills/validate/SKILL.md`) runs the first three only; it does not run `ty`.
+Run all four before finishing. The `validate` skill runs the first three only; it does not run `ty`.
 
-Run a program with:
+## Regression tests
 
-```bash
-uv run sloperator.py [--check] path/to/program.slop
-```
+Add or update a regression test whenever behavior changes:
 
-`--check` only lexes/parses; it does not execute. Exit codes: `0` success, `1` SlopLang error, `2` usage/read error.
+- Bug fixes: first add a test that reproduces the bug, then fix it.
+- Lexer/parser changes: cover tokens, AST shape, and precedence in `tests/test_lexer.py`, `tests/test_parser.py`, or `tests/test_precedence.py`.
+- Runtime changes: use `run_source` and assert `stdout`, `stderr`, and `exit_code` in `tests/test_evaluator.py`.
+- Diagnostic changes: update every exact-message assertion that applies (`tests/test_errors.py`, `tests/test_cli.py`, `tests/test_examples.py`).
+- CLI changes: cover arguments and exit codes in `tests/test_cli.py`.
+- New examples: every `examples/*.slop` must exit 0 with non-empty stdout; add intentional failures to `EXPECTED_ERRORS` in `tests/test_examples.py`.
 
-## Source language gotchas
+Use real SlopLang Unicode (`“ ”`, `—`, `✨`, `✅`, `❌`) in tests, not ASCII substitutes.
 
-- `.slop` files use smart quotes (`“ ”`), em dash comments (`—`), and emoji tokens (`✨`, `✅`, `❌`). Straight quotes, `;`, `//`, and the en dash `–` are intentional lexical errors with exact messages asserted in tests.
-- Use the real Unicode characters in tests and examples, not ASCII substitutes. Identifiers are ASCII `[A-Za-z_][A-Za-z0-9_]*`.
-- `tests/test_examples.py` runs every `examples/*.slop` and requires exit 0 with non-empty stdout. An intentionally failing example must be listed in `EXPECTED_ERRORS` there.
+## Language behavior
 
-## Architecture
-
-- Flow: `sloperator.py` -> `runner.py` (`run_program`/`check_program`) -> `lexer.tokenize` -> `parser.parse` -> `evaluator.Interpreter`. Tests call `runner.run_source` instead of the CLI.
-- `run_source()` returns a `RunResult` dataclass (`stdout`, `stderr`, `exit_code`), not a tuple; `stderr` includes the trailing newline. `run_program`/`check_program` catch only `SlopError`; never let Python tracebacks escape.
-- `parser/ast.py` defines immutable AST dataclasses; syntax changes usually require touching tokens, parser, AST, and interpreter together.
-- `ship` uses the internal `ShipSignal` exception. Scopes are `Environment` chains. Call depth is capped at 500 (`MAX_CALL_DEPTH`); `runner.py` raises Python's recursion limit to 20,000.
-- Parser/spec divergence: `docs/spec.md` says equality binds looser than comparison, but `parser.py` chains `logic_and -> comparison -> equality`, the reverse. No test covers it; confirm intent before changing.
-- The root `sloperator.py` script and the importable `sloperator/` package intentionally coexist; importing `sloperator` gets the package, not the CLI.
-
-## Tooling
-
-- Config lives in `pyproject.toml`: Python >=3.13, Ruff line length 100 with `E,F,I,UP,B`, pytest `pythonpath = ["."]` and `testpaths = ["tests"]`.
-- `uv.lock` is tracked but listed in `.ignore`, so some search tools skip it. Change dependencies in `pyproject.toml`, then run `uv lock`/`uv sync`.
-- `uv run playground/server.py [port]` serves the editor on port 8080. It shells out to `sloperator.py` with a 5-second timeout and appends results to gitignored `logs/runs.log`.
-- Prefer the custom `run_slop` OpenCode tool (`.opencode/plugins/run-slop.ts`) to run `.slop` files; it is pre-approved. `opencode.jsonc` denies reading `.env` and asks before shell commands.
-- `SLOGANS.md` is flavor text, not documentation.
+See [docs/spec.md](docs/spec.md) for syntax, semantics, and diagnostics. Keep it in sync with behavior changes. Known divergence: the spec makes `==`/`!=` looser than comparison operators, while `parser.py` makes them bind tighter; no test covers this, so confirm intent before changing precedence.
