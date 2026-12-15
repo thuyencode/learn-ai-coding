@@ -15,7 +15,7 @@ Do not split a level into a separate `*_tail` helper; keep the `while self.match
 - `declaration` handles `slop` / `loadbearing`, then falls back to `statement`.
 - `statement` handles `vibe`, `ralph`, `ship`, blocks, assignments (`IDENTIFIER EQUAL`), and expression statements.
 - `block` parses `{ declaration* }`; `terminator` requires `✨` after declarations, assignments, `ship`, and expression statements.
-- `unary` handles prefix `-` (and `!`, which the evaluator rejects); `call` parses repeated `(...)` argument lists; `primary` handles literals, names, and parenthesized expressions.
+- `unary` handles prefix `-` and `!`; `call` parses repeated `(...)` argument lists; `primary` handles literals, names, and parenthesized expressions.
 
 ## Error Tokens
 

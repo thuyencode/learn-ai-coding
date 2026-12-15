@@ -48,3 +48,19 @@ Use real SlopLang Unicode (`“ ”`, `—`, `✨`, `✅`, `❌`) in tests, not 
 ## Language behavior
 
 See [docs/spec.md](docs/spec.md) for syntax, semantics, and diagnostics. Keep it in sync with behavior changes. The spec and `parser.py` agree that `==`/`!=` bind looser than comparison operators; `tests/test_comparisons.py` covers this precedence.
+
+## Lessons
+
+When given a lesson ID, run it from the project root first, without submitting:
+
+```bash
+bootdev run <lesson-id>
+```
+
+If every step passes, submit the lesson with the `-s` flag:
+
+```bash
+bootdev run <lesson-id> -s
+```
+
+If any step fails, fix the code, rerun the validation commands above, then run the lesson again before submitting. Never submit a lesson that has failing steps. On later CLI lessons, `bootdev run` without an ID reuses the current lesson.
