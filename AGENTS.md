@@ -37,11 +37,11 @@ uv run pytest tests/test_comparisons.py
 Add or update a regression test whenever behavior changes:
 
 - Bug fixes: first add a test that reproduces the bug, then fix it.
-- Lexer/parser changes: cover tokens, AST shape, and precedence in `tests/test_lexer.py`, `tests/test_parser.py`, or `tests/test_precedence.py`.
+- Lexer/parser changes: cover tokens, AST shape, and precedence in `tests/test_lexer.py`, `tests/test_parser.py`, `tests/test_precedence.py`, or `tests/test_comparisons.py`.
 - Runtime changes: use `run_source` and assert `stdout`, `stderr`, and `exit_code` in `tests/test_evaluator.py`.
 - Diagnostic changes: update every exact-message assertion that applies (`tests/test_errors.py`, `tests/test_cli.py`, `tests/test_examples.py`).
 - CLI changes: cover arguments and exit codes in `tests/test_cli.py`.
-- New examples: every `examples/*.slop` must exit 0 with non-empty stdout; add intentional failures to `EXPECTED_ERRORS` in `tests/test_examples.py`.
+- New examples: every `examples/*.slop` must exit 0 with non-empty stdout; for an intentional failure, add its stem to `EXPECTED_ERRORS` and add an explicit error assertion in `tests/test_examples.py`.
 
 Use real SlopLang Unicode (`“ ”`, `—`, `✨`, `✅`, `❌`) in tests, not ASCII substitutes.
 
@@ -63,4 +63,8 @@ If every step passes, submit the lesson with the `-s` flag:
 bootdev run <lesson-id> -s
 ```
 
-If any step fails, fix the code, rerun the validation commands above, then run the lesson again before submitting. Never submit a lesson that has failing steps. On later CLI lessons, `bootdev run` without an ID reuses the current lesson.
+If any step fails, fix the code, rerun the validation commands above, then run the lesson again before submitting. Never submit a lesson that has failing steps. On later CLI lessons, `bootdev run` without an ID runs the next lesson.
+
+## Maintaining this file
+
+Keep this file current as the repository evolves: when behavior, commands, paths, or conventions change, check whether `AGENTS.md` is stale. If an update is needed, propose the change and ask for permission first. Never edit `AGENTS.md` without explicit user approval.
