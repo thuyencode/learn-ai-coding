@@ -24,7 +24,7 @@ uv run ruff check
 uv run ty check
 ```
 
-Run all four before finishing. The `validate` skill runs the first three only; it does not run `ty`.
+After any code change, run `uv run ruff format` to apply formatting. Then run all four checks before finishing. The `validate` skill runs the first three only; it does not run `ty`.
 
 Run the comparison precedence regression tests with:
 
