@@ -1,0 +1,4 @@
+— Equality across types: no implicit conversions.
+hallucinate(1 == 1)✨
+hallucinate(1 == “1”)✨
+hallucinate(✅ == 1)✨
