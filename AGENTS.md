@@ -17,20 +17,7 @@ Sloperator is a tree-walking interpreter for SlopLang, written in Python 3.13 an
 
 ## Validation
 
-```bash
-uv run pytest
-uv run ruff format --check
-uv run ruff check
-uv run ty check
-```
-
-After any code change, run `uv run ruff format` to apply formatting. Then run all four checks before finishing. The `validate` skill runs the first three only; it does not run `ty`.
-
-Run the comparison precedence regression tests with:
-
-```bash
-uv run pytest tests/test_comparisons.py
-```
+After any code change, run `uv run ruff format` to apply formatting, then invoke the `validate` skill (`.agents/skills/validate/SKILL.md`).
 
 ## Regression tests
 
@@ -47,7 +34,7 @@ Use real SlopLang Unicode (`“ ”`, `—`, `✨`, `✅`, `❌`) in tests, not 
 
 ## Language behavior
 
-See [docs/spec.md](docs/spec.md) for syntax, semantics, and diagnostics. Keep it in sync with behavior changes. The spec and `parser.py` agree that `==`/`!=` bind looser than comparison operators; `tests/test_comparisons.py` covers this precedence.
+See [docs/spec.md](docs/spec.md) for syntax, semantics, and diagnostics; keep it in sync with behavior changes.
 
 ## Lessons
 
@@ -63,7 +50,7 @@ If every step passes, submit the lesson with the `-s` flag:
 bootdev run <lesson-id> -s
 ```
 
-If any step fails, fix the code, rerun the validation commands above, then run the lesson again before submitting. Never submit a lesson that has failing steps. On later CLI lessons, `bootdev run` without an ID runs the next lesson.
+If any step fails, fix the code, rerun validation, then run the lesson again before submitting. Never submit a lesson that has failing steps. On later CLI lessons, `bootdev run` without an ID runs the next lesson.
 
 ## Maintaining this file
 
