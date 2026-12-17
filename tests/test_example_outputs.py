@@ -12,3 +12,10 @@ def test_equality_example_prints_comparison_results():
     assert result.stdout == "✅\n❌\n❌\n"
     assert result.stderr == ""
     assert result.exit_code == 0
+
+
+def test_short_circuit_example_skips_division_by_zero():
+    result = run_source((EXAMPLES_DIR / "short-circuit.slop").read_text(encoding="utf-8"))
+    assert result.stdout == "❌\n✅\n"
+    assert result.stderr == ""
+    assert result.exit_code == 0
