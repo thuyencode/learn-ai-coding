@@ -47,6 +47,25 @@ def test_hallucinate_is_an_identifier_not_a_keyword():
     assert tokenize("hallucinate")[0].type is TokenType.IDENTIFIER
 
 
+def test_identifiers_allow_digits_after_the_first_character():
+    tokens = tokenize("score2 x1_2 _a9")
+    assert [(token.type, token.lexeme) for token in tokens] == [
+        (TokenType.IDENTIFIER, "score2"),
+        (TokenType.IDENTIFIER, "x1_2"),
+        (TokenType.IDENTIFIER, "_a9"),
+        (TokenType.EOF, ""),
+    ]
+
+
+def test_identifiers_cannot_start_with_a_digit():
+    tokens = tokenize("2x")
+    assert [(token.type, token.lexeme) for token in tokens] == [
+        (TokenType.NUMBER, "2"),
+        (TokenType.IDENTIFIER, "x"),
+        (TokenType.EOF, ""),
+    ]
+
+
 def test_loadbearing_is_a_keyword():
     assert types("loadbearing LIMIT = 100✨") == [
         TokenType.LOADBEARING,

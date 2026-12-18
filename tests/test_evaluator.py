@@ -108,6 +108,21 @@ hallucinate(LIMIT)✨"""
     assert run(source) == "100\n"
 
 
+def test_identifiers_can_contain_digits_after_the_first_character():
+    source = """slop score2 = 40✨
+score2 = score2 + 2✨
+hallucinate(score2)✨"""
+    assert run(source) == "42\n"
+
+
+def test_function_and_parameter_names_can_contain_digits():
+    source = """clanker add2(value1) {
+    ship value1 + 2✨
+}
+hallucinate(add2(40))✨"""
+    assert run(source) == "42\n"
+
+
 def test_parameters_are_local_and_mutable():
     source = """slop n = 1✨
 clanker bump(n) {
