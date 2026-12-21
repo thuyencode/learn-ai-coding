@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SlopLang Playground</title>
     <style>
+      html {
+        background: #f6f6f4;
+      }
       body {
         font-family: system-ui, sans-serif;
         margin: 0;
         padding: 1.5rem;
-        background: #f6f6f4;
         color: #222;
       }
       h1 {
@@ -63,7 +65,7 @@
         resize: vertical;
       }
       pre {
-        min-width: 800px;
+        min-width: 0;
         min-height: 6rem;
         margin: 0.75rem 0 0;
         padding: 0.75rem;
@@ -123,10 +125,6 @@ ralph count < MAX {
             body: JSON.stringify({ source: source.value }),
           });
           const result = await response.json();
-          if (result.stderr) {
-            output.textContent = "";
-            return;
-          }
           output.textContent = result.stdout;
           if (result.stderr) {
             const err = document.createElement("span");
