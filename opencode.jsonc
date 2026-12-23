@@ -30,6 +30,11 @@
       "effect": "allow",
     },
     {
+      "action": "example_outputs",
+      "resource": "*",
+      "effect": "allow",
+    },
+    {
       "action": "skill",
       "resource": "create-test-program",
       "effect": "ask",
