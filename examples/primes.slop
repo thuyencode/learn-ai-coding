@@ -15,7 +15,7 @@ clanker is_prime(n) {
         vibe mod(n, d) == 0 {
             ship ❌✨
         }
-        d = d + 1✨
+        d += 1✨
     }
     ship ✅✨
 }
@@ -26,9 +26,9 @@ ralph n <= 30 {
     vibe is_prime(n) {
         hallucinate(n)✨
 hallucinate(“is prime”)✨
-        count = count + 1✨
+        count += 1✨
     }
-    n = n + 1✨
+    n += 1✨
 }
 hallucinate(“found”)✨
 hallucinate(count)✨

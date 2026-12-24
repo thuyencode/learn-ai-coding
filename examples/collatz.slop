@@ -11,7 +11,7 @@ clanker collatz_steps(n) {
         } nah {
             n = 3 * n + 1✨
         }
-        steps = steps + 1✨
+        steps += 1✨
     }
     ship steps✨
 }

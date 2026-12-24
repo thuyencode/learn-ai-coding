@@ -14,7 +14,7 @@ clanker fib_loop(n) {
         slop next = a + b✨
         a = b✨
         b = next✨
-        i = i + 1✨
+        i += 1✨
     }
     ship a✨
 }
@@ -25,7 +25,7 @@ ralph i <= 10 {
 hallucinate(i)✨
 hallucinate(“=”)✨
 hallucinate(fib(i))✨
-    i = i + 1✨
+    i += 1✨
 }
 hallucinate(“fib_loop(50) =”)✨
 hallucinate(fib_loop(50))✨

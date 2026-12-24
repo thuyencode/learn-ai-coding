@@ -23,7 +23,7 @@ slop count = 0✨
 
 ralph count < MAX {
     hallucinate(describe(count))✨
-    count = count + 1✨
+    count += 1✨
 }
 ```
 
@@ -79,7 +79,7 @@ No implicit conversions.
 loadbearing LIMIT = 100✨
 slop score = 10✨
 score = score + 5✨
-score = score + 1✨
+score += 1✨
 ```
 
 ```slop
@@ -87,7 +87,7 @@ loadbearing LIMIT = 100✨
 LIMIT = 200✨   — runtime error: cannot assign to loadbearing 'LIMIT'
 ```
 
-Assignment is a statement, not an expression: `name = expression✨`. It updates the nearest existing mutable (`slop`) variable. Reading or assigning an undefined name, or assigning to a `loadbearing` binding, is a runtime error.
+Assignment is a statement, not an expression: `name = expression✨`. It updates the nearest existing mutable (`slop`) variable. Compound assignment `name += expression✨` evaluates the right-hand expression first, then adds the current variable value to it (numbers add, strings concatenate), updating the nearest mutable variable. Reading or assigning an undefined name, assigning to a `loadbearing` binding, or using incompatible operand types is a runtime error.
 
 Every brace block is a lexical scope. Assignment searches the current scope, then each enclosing scope.
 
@@ -170,7 +170,7 @@ variableDecl   -> ( "slop" | "loadbearing" ) IDENTIFIER "=" expression "✨" ;
 
 statement      -> assignStmt | ifStmt | loopStmt | returnStmt
                 | block | expressionStmt ;
-assignStmt     -> IDENTIFIER "=" expression "✨" ;
+assignStmt     -> IDENTIFIER ( "=" | "+=" ) expression "✨" ;
 ifStmt         -> "vibe" expression block ( "nah" block )? ;
 loopStmt       -> "ralph" expression block ;
 returnStmt     -> "ship" expression "✨" ;

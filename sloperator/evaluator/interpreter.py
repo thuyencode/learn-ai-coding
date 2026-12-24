@@ -62,8 +62,11 @@ class Interpreter:
             case VarDecl(name, initializer, mutable, keyword):
                 value = self.evaluate(initializer)
                 self.environment.declare(name.lexeme, value, mutable, name.line, keyword.lexeme)
-            case Assign(name, _, value_expr):
+            case Assign(name, operator, value_expr):
                 value = self.evaluate(value_expr)
+                if operator.type is TokenType.PLUS_EQUAL:
+                    binding = self.environment.mutable_binding(name.lexeme, name.line)
+                    value = self.add(binding.value, value, operator)
                 self.environment.assign(name.lexeme, value, name.line)
             case ExprStmt(expression):
                 self.evaluate(expression)
@@ -166,8 +169,9 @@ class Interpreter:
             case TokenType.BANG_EQUAL:
                 return not values_equal(left, right)
             case _:
-                pass
+                return self.numeric_binary(left, operator, right)
 
+    def numeric_binary(self, left: Value, operator: Token, right: Value) -> Value:
         if not (is_number(left) and is_number(right)):
             raise SlopRuntimeError(
                 operator.line,

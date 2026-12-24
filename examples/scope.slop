@@ -8,7 +8,7 @@ hallucinate(mood)✨
 
 slop counter = 0✨
 clanker bump() {
-    counter = counter + 1✨
+    counter += 1✨
     ship counter✨
 }
 bump()✨

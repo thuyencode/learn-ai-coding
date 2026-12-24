@@ -27,12 +27,15 @@ class Environment:
         return self.lookup(name, line).value
 
     def assign(self, name: str, value: Value, line: int) -> None:
+        self.mutable_binding(name, line).value = value
+
+    def mutable_binding(self, name: str, line: int) -> Binding:
         binding = self.lookup(name, line)
         if not binding.mutable:
             if binding.declaration == "loadbearing":
                 raise SlopRuntimeError(line, f"cannot assign to loadbearing '{name}'")
             raise SlopRuntimeError(line, f"cannot assign to immutable binding '{name}'")
-        binding.value = value
+        return binding
 
     def lookup(self, name: str, line: int) -> Binding:
         env: Environment | None = self

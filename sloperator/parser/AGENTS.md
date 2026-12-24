@@ -13,7 +13,7 @@ Do not split a level into a separate `*_tail` helper; keep the `while self.match
 
 - `top_level` dispatches `clanker` declarations; everything else goes through `declaration`.
 - `declaration` handles `slop` / `loadbearing`, then falls back to `statement`.
-- `statement` handles `vibe`, `ralph`, `ship`, blocks, assignments (`IDENTIFIER EQUAL`), and expression statements.
+- `statement` handles `vibe`, `ralph`, `ship`, blocks, assignments (`IDENTIFIER EQUAL` or `IDENTIFIER PLUS_EQUAL`), and expression statements.
 - `block` parses `{ declaration* }`; `terminator` requires `✨` after declarations, assignments, `ship`, and expression statements.
 - `unary` handles prefix `-` and `!`; `call` parses repeated `(...)` argument lists; `primary` handles literals, names, and parenthesized expressions.
 
@@ -24,8 +24,8 @@ Errors are raised through `expect(type, message)` / `error(token, message)`, whi
 - `✨` (`SPARKLES`): missing terminators report `expected ✨ after <what>`.
 - `{` / `}` (`LEFT_BRACE` / `RIGHT_BRACE`): missing blocks and unclosed blocks have distinct messages.
 - `(` / `)` (`LEFT_PAREN` / `RIGHT_PAREN`): call and grouping errors.
-- `=`, `==`, `!=`, `+`, `-`, `*`, `/`, `<`, `<=`, `>`, `>=`, `&&`, `||`: operator tokens consumed by the matching level.
+- `=`, `+=`, `==`, `!=`, `+`, `-`, `*`, `/`, `<`, `<=`, `>`, `>=`, `&&`, `||`: operator tokens consumed by the matching level or assignment statement.
 - `EOF` is never consumed; `advance` stops on it and `at_end` checks it.
 - `clanker` inside a block, `ship` outside a function, and duplicate parameter names are rejected explicitly.
 
-Behavior is covered by `tests/test_parser.py`, `tests/test_precedence.py`, and `tests/test_comparisons.py`.
+Behavior is covered by `tests/test_parser.py`, `tests/test_precedence.py`, `tests/test_comparisons.py`, and `tests/test_compound_assignment_parser.py`.
